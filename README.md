@@ -10,10 +10,13 @@ loader is used. The development source is copied byte-for-byte by
 
 ## Contract
 
-`attachFloatingDropdown(owner, { summary, menu, preferredAlign, mountRoot, onToggle })`
+`attachFloatingDropdown(owner, { summary, menu, preferredAlign, preferredVertical, mountRoot, onToggle })`
 attaches an existing native `details`/`summary` or a wrapper and button with an
 existing menu DOM node. The caller supplies localized labels, accessible names,
 content, state and action callbacks. `preferredAlign` is `start` or `end` (default).
+`preferredVertical` is `auto` (default) or `up` to prefer space above the trigger.
+The same floating positioner clamps height to available space and repositions
+after menu content changes.
 Omit `mountRoot` for viewport floating; provide a positioned, unscaled container
 (e.g. a translated modal) to keep the menu within that container and focus scope.
 The menu is moved into the containing fullscreen element when appropriate.
